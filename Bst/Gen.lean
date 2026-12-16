@@ -16,7 +16,6 @@ compared in Etna's Rocq/Haskell BST workloads:
 -/
 
 namespace Bst
-open Basalt.PBT
 
 /-- Upper bound (inclusive) on generated values. -/
 def valueBound : Nat := 99
@@ -54,7 +53,7 @@ def Tree.genByInsertion [Gen G] (lo hi : Int) (h : lo ≤ hi := by gen_side_cond
 /-- Dispatch on the strategy name used by the `etna_bst` command line. -/
 def Tree.gen [Gen G] (strategy : String) : G Tree :=
   if strategy == "byInsertion" then
-    Tree.genByInsertion keyLo keyHi
+    Tree.genByInsertion keyLo keyHi (by decide)
   else
     Tree.genDirect keyLo keyHi
 

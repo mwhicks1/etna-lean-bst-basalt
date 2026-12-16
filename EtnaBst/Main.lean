@@ -1,3 +1,4 @@
+import Basalt.IO
 import Basalt.PBT.Campaign
 import Bst.Spec
 
@@ -26,7 +27,7 @@ process. -/
 def defaultMaxSeconds : Nat := 55
 
 def jsonEscape (s : String) : String :=
-  String.mk (s.toList.flatMap fun c =>
+  String.ofList (s.toList.flatMap fun c =>
     match c with
     | '"' => ['\\', '"']
     | '\\' => ['\\', '\\']
