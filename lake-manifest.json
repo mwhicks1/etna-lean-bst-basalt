@@ -6,7 +6,7 @@
    "name": "basalt",
    "manifestFile": "lake-manifest.json",
    "inherited": false,
-   "dir": "../basalt",
+   "dir": "/Users/mwh/src/basalt",
    "copy": false,
    "configFile": "lakefile.lean"},
   {"url": "https://github.com/hgoldstein95/splitmix",

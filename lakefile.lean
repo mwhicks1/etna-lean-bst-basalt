@@ -3,10 +3,13 @@ open Lake DSL
 
 package bst where
 
--- Local path dependency on Basalt. Points at the sibling checkout used during
--- development; a published version of this workload would instead pin a git
--- revision (`require basalt from git "https://github.com/.../basalt" @ "<rev>"`).
-require basalt from "../basalt"
+-- Local path dependency on Basalt, pointing at the fixed checkout on this
+-- machine. Basalt has no published git remote yet; a relative path (e.g.
+-- "../basalt") would break once this workload is cloned as a submodule into
+-- an experiment directory, which nests it under `workloads/bst-lean/`. Once
+-- Basalt is published, this should become
+-- `require basalt from git "https://github.com/.../basalt" @ "<rev>"`.
+require basalt from "/Users/mwh/src/basalt"
 
 @[default_target]
 lean_lib Bst where

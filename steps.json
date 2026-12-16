@@ -13,7 +13,7 @@
         "command": "bash",
         "args": [
           "-c",
-          "(git checkout -f \"${mutation_ref}\" 2>/dev/null || git checkout -f -B \"${mutation_ref}\" \"origin/${mutation_ref}\") && lake build etna_bst"
+          "(git checkout -f ${mutation_ref} 2>/dev/null || git checkout -f -B ${mutation_ref} origin/${mutation_ref}) && lake build etna_bst"
         ],
         "params": ["mutation_ref"]
       }
