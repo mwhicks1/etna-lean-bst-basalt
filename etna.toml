@@ -1,7 +1,7 @@
 name = "bst-lean"
 description = "Lean + Basalt port of Etna's BST workload (insert slice)."
 language = "lean"
-base_commit = "d36d66892eb4fb54d862e5410072ccb02666ce63"
+base_commit = "37e2d41912c02346b5308fbd5631ed8ae6e51d90"
 strategies = ["direct", "byInsertion"]
 
 # Baseline: the correct implementation, for sanity-checking that every
@@ -22,12 +22,12 @@ property = "InsertModel"
 property = "InsertInsert"
 
 [[tasks]]
-mutations = ["insert_return_singleton_e8a6f79_1"]
+mutations = ["insert_return_singleton_fafa12b_1"]
 
 [tasks.injection]
 kind = "patch"
 files = ["Bst/Impl.lean"]
-patch = "patches/insert_return_singleton_e8a6f79_1.patch"
+patch = "patches/insert_return_singleton_fafa12b_1.patch"
 
 [tasks.bug]
 short_name = "insert_return_singleton"
@@ -47,12 +47,12 @@ property = "InsertModel"
 property = "InsertInsert"
 
 [[tasks]]
-mutations = ["insert_drop_right_subtree_ecf0e1c_1"]
+mutations = ["insert_drop_right_subtree_55dbeca_1"]
 
 [tasks.injection]
 kind = "patch"
 files = ["Bst/Impl.lean"]
-patch = "patches/insert_drop_right_subtree_ecf0e1c_1.patch"
+patch = "patches/insert_drop_right_subtree_55dbeca_1.patch"
 
 [tasks.bug]
 short_name = "insert_drop_right_subtree"
@@ -72,12 +72,12 @@ property = "InsertModel"
 property = "InsertInsert"
 
 [[tasks]]
-mutations = ["insert_keep_old_value_2d14471_1"]
+mutations = ["insert_keep_old_value_79c8010_1"]
 
 [tasks.injection]
 kind = "patch"
 files = ["Bst/Impl.lean"]
-patch = "patches/insert_keep_old_value_2d14471_1.patch"
+patch = "patches/insert_keep_old_value_79c8010_1.patch"
 
 [tasks.bug]
 short_name = "insert_keep_old_value"
