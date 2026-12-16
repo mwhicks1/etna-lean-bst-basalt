@@ -1,24 +1,33 @@
 {
   "setup_steps": [
     {
-      "command": "bash",
-      "args": ["-c", "git fetch --all --quiet || true"]
+      "Command": {
+        "command": "bash",
+        "args": ["-c", "git fetch --all --quiet || true"]
+      }
     }
   ],
   "build_steps": [
     {
-      "command": "bash",
-      "args": [
-        "-c",
-        "(git checkout -f \"${mutation_ref}\" 2>/dev/null || git checkout -f -B \"${mutation_ref}\" \"origin/${mutation_ref}\") && lake build etna_bst"
-      ]
+      "Command": {
+        "command": "bash",
+        "args": [
+          "-c",
+          "(git checkout -f \"${mutation_ref}\" 2>/dev/null || git checkout -f -B \"${mutation_ref}\" \"origin/${mutation_ref}\") && lake build etna_bst"
+        ],
+        "params": ["mutation_ref"]
+      }
     }
   ],
+  "tags": {},
   "capabilities": {
     "solve": [
       {
-        "command": "lake",
-        "args": ["exe", "etna_bst", "${strategy}", "${property}"]
+        "Command": {
+          "command": "lake",
+          "args": ["exe", "etna_bst", "${strategy}", "${property}"],
+          "params": ["strategy", "property"]
+        }
       }
     ]
   }
