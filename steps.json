@@ -26,7 +26,8 @@
         "Command": {
           "command": "lake",
           "args": ["exe", "etna_bst", "${strategy}", "${property}"],
-          "params": ["strategy", "property"]
+          "run_at": "${workload_path}",
+          "params": ["workload_path", "strategy", "property"]
         }
       }
     ]
