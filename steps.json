@@ -1,21 +1,10 @@
 {
-  "setup_steps": [
-    {
-      "Command": {
-        "command": "bash",
-        "args": ["-c", "git fetch --all --quiet || true"]
-      }
-    }
-  ],
+  "setup_steps": [],
   "build_steps": [
     {
       "Command": {
-        "command": "bash",
-        "args": [
-          "-c",
-          "(git checkout -f ${mutation_ref} 2>/dev/null || git checkout -f -B ${mutation_ref} origin/${mutation_ref}) && lake build etna_bst"
-        ],
-        "params": ["mutation_ref"]
+        "command": "lake",
+        "args": ["build", "etna_bst"]
       }
     }
   ],
