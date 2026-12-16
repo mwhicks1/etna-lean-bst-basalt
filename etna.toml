@@ -22,12 +22,12 @@ property = "InsertModel"
 property = "InsertInsert"
 
 [[tasks]]
-mutations = ["insert_return_singleton_98a0c2a_1"]
+mutations = ["insert_return_singleton_c9134f0_1"]
 
 [tasks.injection]
 kind = "patch"
 files = ["Bst/Impl.lean"]
-patch = "patches/insert_return_singleton_98a0c2a_1.patch"
+patch = "patches/insert_return_singleton_c9134f0_1.patch"
 
 [tasks.bug]
 short_name = "insert_return_singleton"
@@ -47,12 +47,12 @@ property = "InsertModel"
 property = "InsertInsert"
 
 [[tasks]]
-mutations = ["insert_drop_right_subtree_6932393_1"]
+mutations = ["insert_drop_right_subtree_e4d8048_1"]
 
 [tasks.injection]
 kind = "patch"
 files = ["Bst/Impl.lean"]
-patch = "patches/insert_drop_right_subtree_6932393_1.patch"
+patch = "patches/insert_drop_right_subtree_e4d8048_1.patch"
 
 [tasks.bug]
 short_name = "insert_drop_right_subtree"
@@ -72,12 +72,12 @@ property = "InsertModel"
 property = "InsertInsert"
 
 [[tasks]]
-mutations = ["insert_keep_old_value_d27fdd7_1"]
+mutations = ["insert_keep_old_value_0b42004_1"]
 
 [tasks.injection]
 kind = "patch"
 files = ["Bst/Impl.lean"]
-patch = "patches/insert_keep_old_value_d27fdd7_1.patch"
+patch = "patches/insert_keep_old_value_0b42004_1.patch"
 
 [tasks.bug]
 short_name = "insert_keep_old_value"
