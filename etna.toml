@@ -1,7 +1,7 @@
 name = "bst-lean"
 description = "Lean + Basalt port of Etna's BST workload (insert slice)."
 language = "lean"
-base_commit = "6b86ba5a25ce27ea155108ec045aaaf13fb7656e"
+base_commit = "6a2adbd3d68bea68b24984e5119f63b01a9c4187"
 strategies = ["direct", "byInsertion"]
 
 # Baseline: the correct implementation, for sanity-checking that every
