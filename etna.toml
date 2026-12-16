@@ -1,0 +1,97 @@
+name = "bst-lean"
+description = "Lean + Basalt port of Etna's BST workload (insert slice)."
+language = "lean"
+base_commit = "d36d66892eb4fb54d862e5410072ccb02666ce63"
+strategies = ["direct", "byInsertion"]
+
+# Baseline: the correct implementation, for sanity-checking that every
+# property passes when no bug is active.
+[[tasks]]
+mutations = []
+
+[[tasks.tasks]]
+property = "InsertValid"
+
+[[tasks.tasks]]
+property = "InsertPost"
+
+[[tasks.tasks]]
+property = "InsertModel"
+
+[[tasks.tasks]]
+property = "InsertInsert"
+
+[[tasks]]
+mutations = ["insert_return_singleton_e8a6f79_1"]
+
+[tasks.injection]
+kind = "patch"
+files = ["Bst/Impl.lean"]
+patch = "patches/insert_return_singleton_e8a6f79_1.patch"
+
+[tasks.bug]
+short_name = "insert_return_singleton"
+invariant = "insert k v t must extend t, not replace it."
+how_triggered = "insert ignores its tree argument entirely and always returns a single-node tree holding just (k, v)."
+
+[[tasks.tasks]]
+property = "InsertValid"
+
+[[tasks.tasks]]
+property = "InsertPost"
+
+[[tasks.tasks]]
+property = "InsertModel"
+
+[[tasks.tasks]]
+property = "InsertInsert"
+
+[[tasks]]
+mutations = ["insert_drop_right_subtree_ecf0e1c_1"]
+
+[tasks.injection]
+kind = "patch"
+files = ["Bst/Impl.lean"]
+patch = "patches/insert_drop_right_subtree_ecf0e1c_1.patch"
+
+[tasks.bug]
+short_name = "insert_drop_right_subtree"
+invariant = "insert k v t must insert into the right subtree when k is greater than the root key."
+how_triggered = "The k' < k branch returns the right subtree unchanged instead of recursing into it, so any key greater than the root is silently dropped."
+
+[[tasks.tasks]]
+property = "InsertValid"
+
+[[tasks.tasks]]
+property = "InsertPost"
+
+[[tasks.tasks]]
+property = "InsertModel"
+
+[[tasks.tasks]]
+property = "InsertInsert"
+
+[[tasks]]
+mutations = ["insert_keep_old_value_2d14471_1"]
+
+[tasks.injection]
+kind = "patch"
+files = ["Bst/Impl.lean"]
+patch = "patches/insert_keep_old_value_2d14471_1.patch"
+
+[tasks.bug]
+short_name = "insert_keep_old_value"
+invariant = "insert k v t must overwrite the value stored at an existing key k."
+how_triggered = "The equal-key branch keeps the old value v' instead of the newly inserted v."
+
+[[tasks.tasks]]
+property = "InsertValid"
+
+[[tasks.tasks]]
+property = "InsertPost"
+
+[[tasks.tasks]]
+property = "InsertModel"
+
+[[tasks.tasks]]
+property = "InsertInsert"
