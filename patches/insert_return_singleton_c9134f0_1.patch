@@ -1,16 +1,16 @@
 diff --git a/Bst/Impl.lean b/Bst/Impl.lean
-index 9279d1c..dabd93e 100644
+index 0558a82..7541fd0 100644
 --- a/Bst/Impl.lean
 +++ b/Bst/Impl.lean
-@@ -39,10 +39,6 @@ def Tree.isBST (t : Tree) : Bool := sortedKeys t.toList
+@@ -29,10 +29,7 @@ def Tree.isBST (t : Tree) : Bool := sortedKeys t.toList
  
- /-- Insert `(k, v)`, overwriting any existing value stored at `k`. -/
- def Tree.insert (k : Int) (v : Nat) : Tree → Tree
--  | .leaf => .node .leaf k v .leaf
+ def Tree.insert (k v : Nat) : Tree → Tree
+   | .leaf => .node .leaf k v .leaf
 -  | .node l k' v' r =>
 -    if k < k' then .node (l.insert k v) k' v' r
 -    else if k' < k then .node l k' v' (r.insert k v)
 -    else .node l k' v r
-+  | _ => .node .leaf k v .leaf
++  | .node _ _ _ _ => .node .leaf k v .leaf
  
- end Bst
+ def Tree.join : Tree → Tree → Tree
+   | .leaf, r => r

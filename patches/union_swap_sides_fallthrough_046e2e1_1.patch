@@ -1,0 +1,19 @@
+diff --git a/Bst/Impl.lean b/Bst/Impl.lean
+index 0558a82..faef8f4 100644
+--- a/Bst/Impl.lean
++++ b/Bst/Impl.lean
+@@ -58,8 +58,12 @@ def Tree.unionAux : Nat → Tree → Tree → Tree
+   | 0, _, _ => .leaf
+   | _ + 1, .leaf, r => r
+   | _ + 1, l, .leaf => l
+-  | f + 1, .node l k v r, t =>
+-    .node (Tree.unionAux f l (t.belowKey k)) k v (Tree.unionAux f r (t.aboveKey k))
++  | f + 1, .node l k v r, .node l' k' v' r' =>
++    if k == k' then .node (Tree.unionAux f l l') k v (Tree.unionAux f r r')
++    else if k < k' then
++      .node (Tree.unionAux f l (l'.belowKey k)) k v
++        (Tree.unionAux f r (.node (l'.aboveKey k) k' v' r'))
++    else Tree.unionAux f (.node l' k' v' r') (.node l k v r)
+ 
+ def Tree.union (l r : Tree) : Tree := Tree.unionAux (l.size + r.size + 1) l r
+ 

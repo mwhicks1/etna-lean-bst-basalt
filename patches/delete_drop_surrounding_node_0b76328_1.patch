@@ -1,0 +1,15 @@
+diff --git a/Bst/Impl.lean b/Bst/Impl.lean
+index 0558a82..2645252 100644
+--- a/Bst/Impl.lean
++++ b/Bst/Impl.lean
+@@ -42,8 +42,8 @@ def Tree.join : Tree → Tree → Tree
+ def Tree.delete (k : Nat) : Tree → Tree
+   | .leaf => .leaf
+   | .node l k' v' r =>
+-    if k < k' then .node (l.delete k) k' v' r
+-    else if k' < k then .node l k' v' (r.delete k)
++    if k < k' then l.delete k
++    else if k' < k then r.delete k
+     else Tree.join l r
+ 
+ def Tree.belowKey (k : Nat) : Tree → Tree

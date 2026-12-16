@@ -1,5 +1,5 @@
 name = "bst-lean"
-description = "Lean + Basalt port of Etna's BST workload (insert slice)."
+description = "Lean + Basalt port of Etna's BST workload: insert, delete, union."
 language = "lean"
 base_commit = "6a2adbd3d68bea68b24984e5119f63b01a9c4187"
 strategies = ["direct", "byInsertion"]
@@ -19,7 +19,46 @@ property = "InsertPost"
 property = "InsertModel"
 
 [[tasks.tasks]]
+property = "DeleteValid"
+
+[[tasks.tasks]]
+property = "DeletePost"
+
+[[tasks.tasks]]
+property = "DeleteModel"
+
+[[tasks.tasks]]
+property = "UnionValid"
+
+[[tasks.tasks]]
+property = "UnionPost"
+
+[[tasks.tasks]]
+property = "UnionModel"
+
+[[tasks.tasks]]
 property = "InsertInsert"
+
+[[tasks.tasks]]
+property = "InsertDelete"
+
+[[tasks.tasks]]
+property = "DeleteInsert"
+
+[[tasks.tasks]]
+property = "DeleteDelete"
+
+[[tasks.tasks]]
+property = "InsertUnion"
+
+[[tasks.tasks]]
+property = "DeleteUnion"
+
+[[tasks.tasks]]
+property = "UnionDeleteInsert"
+
+[[tasks.tasks]]
+property = "UnionUnionAssoc"
 
 [[tasks]]
 mutations = ["insert_return_singleton_c9134f0_1"]
@@ -35,9 +74,6 @@ invariant = "insert k v t must extend t, not replace it."
 how_triggered = "insert ignores its tree argument entirely and always returns a single-node tree holding just (k, v)."
 
 [[tasks.tasks]]
-property = "InsertValid"
-
-[[tasks.tasks]]
 property = "InsertPost"
 
 [[tasks.tasks]]
@@ -45,6 +81,18 @@ property = "InsertModel"
 
 [[tasks.tasks]]
 property = "InsertInsert"
+
+[[tasks.tasks]]
+property = "InsertDelete"
+
+[[tasks.tasks]]
+property = "DeleteInsert"
+
+[[tasks.tasks]]
+property = "InsertUnion"
+
+[[tasks.tasks]]
+property = "UnionDeleteInsert"
 
 [[tasks]]
 mutations = ["insert_drop_right_subtree_e4d8048_1"]
@@ -60,9 +108,6 @@ invariant = "insert k v t must insert into the right subtree when k is greater t
 how_triggered = "The k' < k branch returns the right subtree unchanged instead of recursing into it, so any key greater than the root is silently dropped."
 
 [[tasks.tasks]]
-property = "InsertValid"
-
-[[tasks.tasks]]
 property = "InsertPost"
 
 [[tasks.tasks]]
@@ -70,6 +115,18 @@ property = "InsertModel"
 
 [[tasks.tasks]]
 property = "InsertInsert"
+
+[[tasks.tasks]]
+property = "InsertDelete"
+
+[[tasks.tasks]]
+property = "DeleteInsert"
+
+[[tasks.tasks]]
+property = "InsertUnion"
+
+[[tasks.tasks]]
+property = "UnionDeleteInsert"
 
 [[tasks]]
 mutations = ["insert_keep_old_value_0b42004_1"]
@@ -85,9 +142,6 @@ invariant = "insert k v t must overwrite the value stored at an existing key k."
 how_triggered = "The equal-key branch keeps the old value v' instead of the newly inserted v."
 
 [[tasks.tasks]]
-property = "InsertValid"
-
-[[tasks.tasks]]
 property = "InsertPost"
 
 [[tasks.tasks]]
@@ -95,3 +149,179 @@ property = "InsertModel"
 
 [[tasks.tasks]]
 property = "InsertInsert"
+
+[[tasks.tasks]]
+property = "InsertDelete"
+
+[[tasks.tasks]]
+property = "DeleteInsert"
+
+[[tasks.tasks]]
+property = "InsertUnion"
+
+[[tasks.tasks]]
+property = "UnionDeleteInsert"
+
+[[tasks]]
+mutations = ["delete_drop_surrounding_node_0b76328_1"]
+
+[tasks.injection]
+kind = "patch"
+files = ["Bst/Impl.lean"]
+patch = "patches/delete_drop_surrounding_node_0b76328_1.patch"
+
+[tasks.bug]
+short_name = "delete_drop_surrounding_node"
+invariant = "delete k t must remove only k, keeping every other entry."
+how_triggered = "Both recursive branches discard the current node and the opposite subtree entirely, returning just the recursive result, so deleting any key annihilates everything on one side of the tree."
+
+[[tasks.tasks]]
+property = "DeletePost"
+
+[[tasks.tasks]]
+property = "DeleteModel"
+
+[[tasks.tasks]]
+property = "InsertDelete"
+
+[[tasks.tasks]]
+property = "DeleteInsert"
+
+[[tasks.tasks]]
+property = "DeleteDelete"
+
+[[tasks.tasks]]
+property = "DeleteUnion"
+
+[[tasks.tasks]]
+property = "UnionDeleteInsert"
+
+[[tasks]]
+mutations = ["delete_swap_branches_d24ddf3_1"]
+
+[tasks.injection]
+kind = "patch"
+files = ["Bst/Impl.lean"]
+patch = "patches/delete_swap_branches_d24ddf3_1.patch"
+
+[tasks.bug]
+short_name = "delete_swap_branches"
+invariant = "delete must recurse left when k is less than the current key and right when it is greater."
+how_triggered = "The two comparison branches are swapped, so delete searches the wrong subtree whenever the key being deleted isn't already at the root; on inputs where that distinction doesn't matter it still looks correct."
+
+[[tasks.tasks]]
+property = "DeletePost"
+
+[[tasks.tasks]]
+property = "DeleteModel"
+
+[[tasks.tasks]]
+property = "InsertDelete"
+
+[[tasks.tasks]]
+property = "DeleteInsert"
+
+[[tasks.tasks]]
+property = "DeleteDelete"
+
+[[tasks.tasks]]
+property = "DeleteUnion"
+
+[[tasks.tasks]]
+property = "UnionDeleteInsert"
+
+[[tasks]]
+mutations = ["union_ignore_right_structure_0f49e1f_1"]
+
+[tasks.injection]
+kind = "patch"
+files = ["Bst/Impl.lean"]
+patch = "patches/union_ignore_right_structure_0f49e1f_1.patch"
+
+[tasks.bug]
+short_name = "union_ignore_right_structure"
+invariant = "union l r must place every key of r at its correct position relative to l, not just graft r in as-is."
+how_triggered = "Instead of splitting r around the current key before recursing, the right tree is grafted in whole, so keys of r that belong on the other side of the split point end up ordered against the wrong parent, breaking the BST invariant whenever they straddle it."
+
+[[tasks.tasks]]
+property = "UnionValid"
+
+[[tasks.tasks]]
+property = "UnionPost"
+
+[[tasks.tasks]]
+property = "UnionModel"
+
+[[tasks.tasks]]
+property = "InsertUnion"
+
+[[tasks.tasks]]
+property = "DeleteUnion"
+
+[[tasks.tasks]]
+property = "UnionDeleteInsert"
+
+[[tasks]]
+mutations = ["union_mishandle_unequal_keys_8ea565f_1"]
+
+[tasks.injection]
+kind = "patch"
+files = ["Bst/Impl.lean"]
+patch = "patches/union_mishandle_unequal_keys_8ea565f_1.patch"
+
+[tasks.bug]
+short_name = "union_mishandle_unequal_keys"
+invariant = "union must resolve every key comparison consistently, keeping the left tree's value at any duplicate key."
+how_triggered = "The fallthrough case for k > k' swaps the two trees and recurses instead of handling the comparison directly, so on about half of all unequal-key comparisons the recursion effectively processes the operands in the wrong order, and duplicate keys can resolve to the wrong tree's value."
+
+[[tasks.tasks]]
+property = "UnionValid"
+
+[[tasks.tasks]]
+property = "UnionPost"
+
+[[tasks.tasks]]
+property = "UnionModel"
+
+[[tasks.tasks]]
+property = "InsertUnion"
+
+[[tasks.tasks]]
+property = "DeleteUnion"
+
+[[tasks.tasks]]
+property = "UnionDeleteInsert"
+
+[[tasks.tasks]]
+property = "UnionUnionAssoc"
+
+[[tasks]]
+mutations = ["union_swap_sides_fallthrough_046e2e1_1"]
+
+[tasks.injection]
+kind = "patch"
+files = ["Bst/Impl.lean"]
+patch = "patches/union_swap_sides_fallthrough_046e2e1_1.patch"
+
+[tasks.bug]
+short_name = "union_swap_sides_fallthrough"
+invariant = "same as union_mishandle_unequal_keys: union must resolve every key comparison consistently."
+how_triggered = "A subtler variant: the k < k' branch is rewritten with an explicit split of the second tree, but the final fallthrough for k > k' still swaps the two trees' roles, so that comparison still inverts which tree's value should win."
+
+[[tasks.tasks]]
+property = "UnionPost"
+
+[[tasks.tasks]]
+property = "UnionModel"
+
+[[tasks.tasks]]
+property = "InsertUnion"
+
+[[tasks.tasks]]
+property = "DeleteUnion"
+
+[[tasks.tasks]]
+property = "UnionDeleteInsert"
+
+[[tasks.tasks]]
+property = "UnionUnionAssoc"

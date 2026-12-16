@@ -1,12 +1,13 @@
 diff --git a/Bst/Impl.lean b/Bst/Impl.lean
-index 9279d1c..2f2e447 100644
+index 0558a82..b53aad0 100644
 --- a/Bst/Impl.lean
 +++ b/Bst/Impl.lean
-@@ -43,6 +43,6 @@ def Tree.insert (k : Int) (v : Nat) : Tree → Tree
+@@ -32,7 +32,7 @@ def Tree.insert (k v : Nat) : Tree → Tree
    | .node l k' v' r =>
      if k < k' then .node (l.insert k v) k' v' r
      else if k' < k then .node l k' v' (r.insert k v)
 -    else .node l k' v r
 +    else .node l k' v' r
  
- end Bst
+ def Tree.join : Tree → Tree → Tree
+   | .leaf, r => r
