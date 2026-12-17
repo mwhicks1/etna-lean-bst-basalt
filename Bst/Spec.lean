@@ -1,6 +1,17 @@
 import Basalt.PBT.Property
 import Bst.Gen
 
+/-!
+The nine model-level properties (`*Valid`/`*Post`/`*Model` per operation)
+are the same "How to Specify It!" catalog `Bst/Impl.lean` transcribes (see
+its own header). The eight cross-operation metamorphic laws below
+(`InsertInsert` .. `UnionUnionAssoc`) are not a byte-for-byte copy of that
+source's own `Spec.v` -- it wasn't available, only `docs/workloads/bst.md`'s
+prose description of what each law checks -- so each is a reconstruction,
+following the same "real composite operation vs. composite list model"
+recipe the Valid/Post/Model trio already uses.
+-/
+
 namespace Bst
 open Basalt.PBT
 

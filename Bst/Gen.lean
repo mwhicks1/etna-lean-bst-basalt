@@ -7,6 +7,11 @@ def valueBound : Nat := 99
 def keyLo : Nat := 0
 def keyHi : Nat := 20
 
+/-- Adapted from Basalt's own example, `BasaltExamples/BST.lean`'s
+`Tree.genBST` (recursively narrow the key range, draw a pivot, split): the
+same generator `BasaltFuzz/BuggyBST.lean` already monomorphizes to `Int`
+keys for its own fuzzing demo. Re-monomorphized here to `Nat` keys, for a
+tree that stores values alongside keys. -/
 def Tree.genDirect [Gen G] (lo hi : Nat) : G Tree := do
   if h : lo > hi then
     return .leaf

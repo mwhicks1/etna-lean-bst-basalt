@@ -1,3 +1,13 @@
+/-!
+A Lean transcription of the BST case study from "How to Specify It!" (Hughes
+et al.), as it appears in Etna's own reference workloads: the `marauders`
+crate's bundled `test/rocq/BST.v` and `test/haskell/BST.hs`. `insert`,
+`delete`, `join`, `belowKey`/`aboveKey` (named `below`/`above` in the
+source; renamed here because `T.below`/`T.ibelow` collide with Lean's
+auto-generated recursor helpers), and `union` are direct transcriptions of
+those clauses, Nat keys included.
+-/
+
 namespace Bst
 
 inductive Tree where
